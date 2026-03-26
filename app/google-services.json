@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "317100264866",
+    "project_id": "employee-directory-3f90f",
+    "storage_bucket": "employee-directory-3f90f.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:317100264866:android:877f443b00650df7c376fb",
+        "android_client_info": {
+          "package_name": "com.example.employeedirectory"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAs3DluVyEZNZ0mutcw1EncUgf9rkemMg0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
