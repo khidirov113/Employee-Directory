@@ -33,11 +33,13 @@ class AuthViewModel @Inject constructor(
     init {
         checkSession()
     }
+
     private fun checkSession() {
         if (isUserUseCase()) {
             _authState.value = AuthScreenState.Success
         }
     }
+
     fun onLoginClicked() {
         var hasError = false
         if (email.isBlank()) {
@@ -47,7 +49,7 @@ class AuthViewModel @Inject constructor(
             emailError = "Некорректный формат email"
             hasError = true
         }
-        if (password.isBlank()) {
+        if (password.isBlank() || password.length < 6) {
             passwordError = "Обязательное поле"
             hasError = true
         }
@@ -56,17 +58,25 @@ class AuthViewModel @Inject constructor(
         _authState.value = AuthScreenState.Loading
 
         viewModelScope.launch {
-            try {
+            runCatching {
                 loginUseCase(email, password)
+            }.onSuccess {
                 _authState.value = AuthScreenState.Success
-            } catch (e: AppException.NetworkException) {
-                _authState.value = AuthScreenState.Error("Ошибка сети. Проверьте подключение")
-            } catch (e: Exception) {
-                _authState.value = AuthScreenState.Error("Ошибка авторизации: ${e.message}")
+            }.onFailure { exception ->
+                when (exception) {
+                    is AppException.NetworkException -> {
+                        _authState.value = AuthScreenState.Error("Ошибка сети")
+                    }
+
+                    else -> {
+                        _authState.value = AuthScreenState.Error("Неверный логин или пароль")
+                    }
+                }
             }
         }
     }
-    fun resetState(){
+
+    fun resetState() {
         _authState.value = AuthScreenState.Initial
     }
 }

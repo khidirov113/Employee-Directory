@@ -168,20 +168,22 @@ fun AuthContent(
 
         Spacer(modifier = Modifier.height(24.dp))
 
-        if (screenState is AuthScreenState.Loading) {
-            CircularProgressIndicator()
-        } else {
-            Button(
-                onClick = onLoginClicked,
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = Color.Black,
-                    contentColor = White
-                ),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(50.dp),
-                shape = RoundedCornerShape(16.dp),
-            ) {
+
+        Button(
+            onClick = onLoginClicked,
+            enabled = screenState !is AuthScreenState.Loading,
+            colors = ButtonDefaults.buttonColors(
+                containerColor = if (screenState is AuthScreenState.Loading) Color.Gray else Color.Black,
+                disabledContainerColor = if (screenState is AuthScreenState.Loading) Color.Gray else Color.LightGray,
+            ),
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(50.dp),
+            shape = RoundedCornerShape(16.dp),
+        ) {
+            if (screenState is AuthScreenState.Loading) {
+                CircularProgressIndicator()
+            } else {
                 Text(
                     text = "Войти",
                     fontSize = 16.sp,

@@ -63,7 +63,7 @@ import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun EmployeeScreen(
+fun EmployeesScreen(
     viewModel: EmployeeViewModel = hiltViewModel(),
     onLogout: () -> Unit,
     onClickCard: (String) -> Unit

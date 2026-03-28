@@ -1,17 +1,17 @@
 package com.example.employeedirectory.presentation.navigation
 
 import androidx.compose.runtime.Composable
+import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
-import androidx.navigation.compose.rememberNavController
 import com.example.employeedirectory.presentation.screens.auth.AuthScreen
 import com.example.employeedirectory.presentation.screens.employee.employeebyid.EmployeeProfileScreen
-import com.example.employeedirectory.presentation.screens.employee.employeelist.EmployeeScreen
+import com.example.employeedirectory.presentation.screens.employee.employeelist.EmployeesScreen
 
 @Composable
-fun NavGraph() {
-
-    val navController = rememberNavController()
+fun NavGraph(
+    navController: NavHostController
+) {
 
     NavHost(
         navController = navController,
@@ -33,20 +33,15 @@ fun NavGraph() {
         composable(
             Screens.EmployeeScreenList.route
         ) {
-            EmployeeScreen(
+            EmployeesScreen(
                 onLogout = {
-                    navController.navigate(Screens.AuthScreen.route) {
-                        popUpTo(Screens.EmployeeScreenList.route) {
-                            inclusive = true
-                        }
-                    }
+                    navController.navigate(Screens.AuthScreen.route)
                 },
-                onClickCard = { emplId ->
-                    navController.navigate(Screens.EmployeeProfile.createRoute(emplId))
+                onClickCard = {
+                    navController.navigate(Screens.EmployeeProfile.createRoute(it))
                 }
             )
         }
-
         composable(
             Screens.EmployeeProfile.route
         ) { backStackEntry ->
@@ -64,7 +59,6 @@ fun NavGraph() {
 sealed class Screens(val route: String) {
     data object AuthScreen : Screens("auth_screen")
     data object EmployeeScreenList : Screens("employee_screen")
-
     data object EmployeeProfile : Screens("employee_profile/{employeeId}") {
         fun createRoute(employeeId: String) = "employee_profile/$employeeId"
     }
