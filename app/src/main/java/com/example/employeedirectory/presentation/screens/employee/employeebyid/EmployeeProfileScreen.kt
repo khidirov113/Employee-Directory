@@ -1,7 +1,6 @@
 package com.example.employeedirectory.presentation.screens.employee.employeebyid
 
 import android.content.Intent
-import android.net.Uri
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -107,7 +106,7 @@ fun EmployeeProfileContent(
             ) {
                 AsyncImage(
                     model = employee.image,
-                    contentDescription = "Аватар",
+                    contentDescription = null,
                     modifier = Modifier
                         .size(160.dp)
                         .clip(CircleShape)

@@ -347,7 +347,7 @@ fun CardEmployee(
             ) {
                 AsyncImage(
                     model = employee.image,
-                    contentDescription = "Employee Image",
+                    contentDescription = null,
                     modifier = Modifier.fillMaxSize(),
                 )
             }
@@ -384,9 +384,9 @@ fun EmployeeScreenPreview() {
         employees = listOf(
             Employee(
                 id = "1",
-                firstName = "John",
-                lastName = "Doe",
-                email = "john.doe@example.com",
+                firstName = "Name",
+                lastName = "name",
+                email = "test@test",
                 phone = "123456789",
                 department = "IT",
                 position = "Developer",
