@@ -33,23 +33,11 @@ class AuthViewModel @Inject constructor(
     init {
         checkSession()
     }
-
-    fun onEmailChanged(newValue: String) {
-        email = newValue
-        if (emailError != null) emailError = null
-    }
-
-    fun onPasswordChanged(newValue: String) {
-        email = newValue
-        if (passwordError != null) passwordError = null
-    }
-
     private fun checkSession() {
         if (isUserUseCase()) {
             _authState.value = AuthScreenState.Success
         }
     }
-
     fun onLoginClicked() {
         var hasError = false
         if (email.isBlank()) {
@@ -77,5 +65,8 @@ class AuthViewModel @Inject constructor(
                 _authState.value = AuthScreenState.Error("Ошибка авторизации: ${e.message}")
             }
         }
+    }
+    fun resetState(){
+        _authState.value = AuthScreenState.Initial
     }
 }

@@ -5,10 +5,11 @@ import com.example.employeedirectory.domain.repository.EmployeeRepository
 import kotlinx.coroutines.flow.Flow
 import javax.inject.Inject
 
-class GetEmployeeByFilterUseCase @Inject constructor(
+class GetEmployeeByDepartmentUseCase @Inject constructor(
     private val employeeRepository: EmployeeRepository
 ) {
-    operator fun invoke(positions: List<String>) : Flow<List<Employee>> {
-        return employeeRepository.getEmployeeByFilter(positions)
+    operator fun invoke(department: String): Flow<List<Employee>> {
+        return employeeRepository.getEmployeesByDepartment(department)
     }
+
 }

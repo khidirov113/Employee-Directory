@@ -73,6 +73,7 @@ dependencies {
 
     //Material3
     implementation(libs.androidx.material3)
+    implementation(libs.androidx.material3)
     implementation(libs.androidx.compose.material.icons.core)
 
     //Retrofit

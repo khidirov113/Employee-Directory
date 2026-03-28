@@ -6,5 +6,8 @@ import javax.inject.Inject
 class RefreshUseCase @Inject constructor(
     private val employeeRepository: EmployeeRepository
 ) {
-    suspend operator fun invoke() = employeeRepository.refresh()
+    suspend operator fun invoke() {
+        employeeRepository.refresh()
+    }
+
 }

@@ -12,8 +12,14 @@ interface EmployeeDao {
     @Query("SELECT * FROM employee")
     fun getAllEmployees(): Flow<List<EmployeeDbModule>>
 
-    @Query("SELECT * FROM employee WHERE position IN (:positions)")
-    fun getEmployeeByFilter(positions: List<String>): Flow<List<EmployeeDbModule>>
+    @Query("SELECT * FROM employee WHERE department = :department")
+    fun getEmployeesByDepartment(department: String): Flow<List<EmployeeDbModule>>
+
+    @Query("SELECT DISTINCT department FROM employee")
+    fun getUniqueDepartments(): Flow<List<String>>
+
+    @Query("SELECT * FROM employee WHERE firstName LIKE '%' || :query || '%' OR lastName LIKE '%' || :query || '%'")
+    fun searchEmployees(query: String): Flow<List<EmployeeDbModule>>
 
     @Query("SELECT * FROM employee WHERE id = :id")
     suspend fun getEmployeeById(id: String): EmployeeDbModule

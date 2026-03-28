@@ -1,6 +1,8 @@
 package com.example.employeedirectory.presentation.screens.auth
 
+import android.widget.Toast
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -22,13 +24,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Color.Companion.White
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
@@ -44,30 +44,51 @@ fun AuthScreen(
     viewModel: AuthViewModel = hiltViewModel(),
     onClick: () -> Unit
 ) {
+    val context = LocalContext.current
     val screenState by viewModel.authState.collectAsState()
 
     LaunchedEffect(screenState) {
-        if (screenState is AuthScreenState.Success) {
-            onClick()
+        when (screenState) {
+            is AuthScreenState.Error -> {
+                val errorMassage = (screenState as AuthScreenState.Error).message
+                Toast.makeText(context, errorMassage, Toast.LENGTH_LONG).show()
+                viewModel.resetState()
+            }
+
+            is AuthScreenState.Success -> {
+                onClick()
+            }
+
+            else -> {}
         }
     }
 
-    AuthContent(
-        email = viewModel.email,
-        onEmailChange = {
-            viewModel.email = it
-            viewModel.emailError = null
-        },
-        emailError = viewModel.emailError,
-        password = viewModel.password,
-        onPasswordChange = {
-            viewModel.password = it
-            viewModel.passwordError = null
-        },
-        passwordError = viewModel.passwordError,
-        screenState = screenState,
-        onLoginClicked = { viewModel.onLoginClicked() }
-    )
+
+    if (screenState is AuthScreenState.Success) {
+        Box(
+            modifier = Modifier.fillMaxSize(),
+            contentAlignment = Alignment.Center
+        ) {
+            CircularProgressIndicator()
+        }
+    } else {
+        AuthContent(
+            email = viewModel.email,
+            onEmailChange = {
+                viewModel.email = it
+                viewModel.emailError = null
+            },
+            emailError = viewModel.emailError,
+            password = viewModel.password,
+            onPasswordChange = {
+                viewModel.password = it
+                viewModel.passwordError = null
+            },
+            passwordError = viewModel.passwordError,
+            screenState = screenState,
+            onLoginClicked = { viewModel.onLoginClicked() }
+        )
+    }
 }
 
 @Composable

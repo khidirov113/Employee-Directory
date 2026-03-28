@@ -8,5 +8,5 @@ data class Employee(
     val phone: String,
     val department: String,
     val position: String,
-    val image: String
+    val image: String?
 )

@@ -9,6 +9,6 @@ class SearchEmployeeUseCase @Inject constructor(
     private val employeeRepository: EmployeeRepository
 ) {
     operator fun invoke(query: String): Flow<List<Employee>> {
-        return employeeRepository.searchEmployee(query)
+        return employeeRepository.searchEmployees(query)
     }
 }
