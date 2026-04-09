@@ -7,9 +7,11 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.employeedirectory.domain.error.AppException
-import com.example.employeedirectory.domain.usecase.auth.IsUserUseCase
 import com.example.employeedirectory.domain.usecase.auth.LoginUseCase
+import com.example.employeedirectory.domain.usecase.auth.LogoutUseCase
+import com.google.firebase.auth.FirebaseAuth
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
@@ -17,26 +19,30 @@ import javax.inject.Inject
 
 @HiltViewModel
 class AuthViewModel @Inject constructor(
-    private val isUserUseCase: IsUserUseCase,
     private val loginUseCase: LoginUseCase
 ) : ViewModel() {
 
     var email by mutableStateOf("")
     var password by mutableStateOf("")
-
     var emailError by mutableStateOf<String?>(null)
     var passwordError by mutableStateOf<String?>(null)
 
-    private val _authState = MutableStateFlow<AuthScreenState>(AuthScreenState.Initial)
+    private val _authState = MutableStateFlow<AuthScreenState>(AuthScreenState.Loading)
     val authState: StateFlow<AuthScreenState> = _authState
+    private val firebaseAuth = FirebaseAuth.getInstance()
+
 
     init {
         checkSession()
     }
 
     private fun checkSession() {
-        if (isUserUseCase()) {
-            _authState.value = AuthScreenState.Success
+        viewModelScope.launch {
+            if (firebaseAuth.currentUser != null) {
+                _authState.value = AuthScreenState.Success
+            } else {
+                _authState.value = AuthScreenState.Initial
+            }
         }
     }
 

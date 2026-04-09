@@ -10,5 +10,4 @@ interface EmployeeApiService {
         @Query("results") results: Int = 50,
         @Query("inc") include: String = "name,email,login,phone,picture",
     ): EmployeeListResponseDto
-
 }

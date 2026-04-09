@@ -6,5 +6,4 @@ interface AuthRepository {
 
     fun logout()
 
-    fun isUserLoggedIn(): Boolean
 }

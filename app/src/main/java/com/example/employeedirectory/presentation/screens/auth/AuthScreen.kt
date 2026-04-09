@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
@@ -27,7 +28,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Color.Companion.White
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -63,32 +63,22 @@ fun AuthScreen(
         }
     }
 
-
-    if (screenState is AuthScreenState.Success) {
-        Box(
-            modifier = Modifier.fillMaxSize(),
-            contentAlignment = Alignment.Center
-        ) {
-            CircularProgressIndicator()
-        }
-    } else {
-        AuthContent(
-            email = viewModel.email,
-            onEmailChange = {
-                viewModel.email = it
-                viewModel.emailError = null
-            },
-            emailError = viewModel.emailError,
-            password = viewModel.password,
-            onPasswordChange = {
-                viewModel.password = it
-                viewModel.passwordError = null
-            },
-            passwordError = viewModel.passwordError,
-            screenState = screenState,
-            onLoginClicked = { viewModel.onLoginClicked() }
-        )
-    }
+    AuthContent(
+        email = viewModel.email,
+        onEmailChange = {
+            viewModel.email = it
+            viewModel.emailError = null
+        },
+        emailError = viewModel.emailError,
+        password = viewModel.password,
+        onPasswordChange = {
+            viewModel.password = it
+            viewModel.passwordError = null
+        },
+        passwordError = viewModel.passwordError,
+        screenState = screenState,
+        onLoginClicked = { viewModel.onLoginClicked() }
+    )
 }
 
 @Composable
@@ -181,16 +171,24 @@ fun AuthContent(
                 .height(50.dp),
             shape = RoundedCornerShape(16.dp),
         ) {
-            if (screenState is AuthScreenState.Loading) {
-                CircularProgressIndicator()
-            } else {
-                Text(
-                    text = "Войти",
-                    fontSize = 16.sp,
+            Text(
+                text = "Войти",
+                fontSize = 16.sp,
+            )
+        }
+        Spacer(modifier = Modifier.height(16.dp))
+
+        when (screenState) {
+            is AuthScreenState.Loading -> {
+                CircularProgressIndicator(
+                    modifier = Modifier.size(32.dp),
+                    color = Color.Black,
+                    strokeWidth = 2.dp,
                 )
             }
+
+            else -> {}
         }
-        Spacer(modifier = Modifier.height(32.dp))
     }
 }
 

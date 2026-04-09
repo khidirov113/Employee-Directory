@@ -2,4 +2,11 @@
 <resources>
 
     <style name="Theme.EmployeeDirectory" parent="android:Theme.Material.Light.NoActionBar" />
+
+    <style name="Theme.EmployeeDirectory.SplashScreen" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/white</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+        <item name="postSplashScreenTheme">@style/Theme.EmployeeDirectory</item>
+    </style>
+
 </resources>

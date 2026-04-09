@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -121,20 +122,23 @@ fun EmployeeProfileContent(
                     fontWeight = FontWeight.Bold,
                     color = Color.Black
                 )
-                HorizontalDivider()
-                Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(18.dp))
 
                 Text(
                     text = "Должность: ${employee.position}",
                     fontSize = 16.sp,
                     textAlign = TextAlign.Start,
-                    fontWeight = FontWeight.SemiBold,
+                    fontWeight = FontWeight.Normal,
                     color = Color.Black
                 )
 
                 Spacer(modifier = Modifier.height(8.dp))
 
-                HorizontalDivider()
+                HorizontalDivider(
+                    modifier = Modifier.fillMaxWidth(),
+                    thickness = 1.dp,
+                    color = Color.Gray
+                )
 
                 Spacer(modifier = Modifier.height(8.dp))
 
@@ -142,14 +146,19 @@ fun EmployeeProfileContent(
                     text = "Отдел: ${employee.department}",
                     fontSize = 16.sp,
                     textAlign = TextAlign.Start,
-                    fontWeight = FontWeight.SemiBold,
+                    fontWeight = FontWeight.Normal,
                     color = Color.Black
                 )
                 Spacer(modifier = Modifier.height(8.dp))
                 HorizontalDivider()
-                Spacer(modifier = Modifier.height(16.dp))
-
-                Text(text = "Email: ${employee.email}", fontSize = 16.sp)
+                Spacer(modifier = Modifier.height(8.dp))
+                Text(
+                    text = "Email: ${employee.email}",
+                    fontSize = 16.sp,
+                    textAlign = TextAlign.Start,
+                    fontWeight = FontWeight.Normal,
+                    color = Color.Black
+                )
 
                 Spacer(modifier = Modifier.height(8.dp))
 
@@ -157,17 +166,22 @@ fun EmployeeProfileContent(
 
                 Spacer(modifier = Modifier.height(8.dp))
 
-                Text(text = "Телефон: ${employee.phone}", fontSize = 16.sp)
+                Text(
+                    text = "Телефон: ${employee.phone}",
+                    fontSize = 16.sp,
+                    textAlign = TextAlign.Start,
+                    fontWeight = FontWeight.Normal,
+                    color = Color.Black
+                )
 
                 Spacer(modifier = Modifier.height(8.dp))
                 HorizontalDivider()
 
                 Spacer(modifier = Modifier.height(32.dp))
-
-
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceEvenly
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceEvenly,
                 ) {
                     Button(
                         onClick = {
@@ -177,11 +191,16 @@ fun EmployeeProfileContent(
                             context.startActivity(intent)
                         },
                         colors = ButtonDefaults.buttonColors(containerColor = Blue100),
-                        shape = RoundedCornerShape(12.dp)
+                        shape = RoundedCornerShape(12.dp),
+                        modifier = Modifier
+                            .width(130.dp)
+                            .height(45.dp)
                     ) {
-                        Text("Позвонить")
+                        Text(
+                            text = "Позвонить"
+                        )
                     }
-
+                    Spacer(modifier = Modifier.width(16.dp))
                     Button(
                         onClick = {
                             val intent = Intent(Intent.ACTION_SENDTO).apply {
@@ -190,7 +209,10 @@ fun EmployeeProfileContent(
                             context.startActivity(intent)
                         },
                         colors = ButtonDefaults.buttonColors(containerColor = Blue),
-                        shape = RoundedCornerShape(12.dp)
+                        shape = RoundedCornerShape(12.dp),
+                        modifier = Modifier
+                            .width(130.dp)
+                            .height(45.dp)
                     ) {
                         Text("Написать")
                     }

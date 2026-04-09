@@ -8,7 +8,6 @@ import com.example.employeedirectory.domain.entity.Employee
 import com.example.employeedirectory.domain.error.AppException
 import com.example.employeedirectory.domain.repository.EmployeeRepository
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
 import javax.inject.Inject
 
@@ -29,7 +28,7 @@ class EmployeeRepositoryImpl @Inject constructor(
         }
     }
 
-    override fun getAllEmployees(): Flow<List<Employee>> {
+    override suspend fun getAllEmployees(): Flow<List<Employee>> {
         return employeeDao.getAllEmployees().map { list ->
             list.map {
                 mapDbModelToEntity(it)

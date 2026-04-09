@@ -26,7 +26,6 @@ class EmployeeViewModel @Inject constructor(
     private val logoutUseCase: LogoutUseCase,
     private val refreshUseCase: RefreshUseCase
 ) : ViewModel() {
-
     private val _screenState = MutableStateFlow<ScreenState>(ScreenState.Loading)
     val screenState = _screenState.asStateFlow()
     private val _employees = MutableStateFlow<List<Employee>>(emptyList())
@@ -41,7 +40,9 @@ class EmployeeViewModel @Inject constructor(
     val selectedDepartment = _selectedDepartment.asStateFlow()
 
     init {
-        loadData()
+        viewModelScope.launch {
+            loadData()
+        }
         loadDepartments()
     }
 
@@ -92,11 +93,14 @@ class EmployeeViewModel @Inject constructor(
                         _screenState.value = ScreenState.Success(list)
                     }
                 }
-            }.onFailure { exeption ->
-                when (exeption) {
+            }.onFailure { exception ->
+                when (exception) {
                     is AppException.NetworkException -> {
-                        _screenState.value =
-                            ScreenState.Error("База пуста. Проверьте подключение к интернету")
+                        _screenState.value = ScreenState.Error("Ошибка сети")
+                    }
+
+                    else -> {
+                        _screenState.value = ScreenState.Error("Неизвестная ошибка")
                     }
                 }
             }
@@ -118,8 +122,8 @@ class EmployeeViewModel @Inject constructor(
             _screenState.value = ScreenState.Loading
             runCatching {
                 refreshUseCase()
-            }.onFailure { exeption ->
-                when (exeption) {
+            }.onFailure { exception ->
+                when (exception) {
                     is AppException.NetworkException -> {
                         _screenState.value =
                             ScreenState.Error("Ошибка сети")
@@ -136,7 +140,9 @@ class EmployeeViewModel @Inject constructor(
         if (query.isEmpty()) {
             val currentData = _selectedDepartment.value
             if (currentData == null || currentData == "Все") {
-                loadData()
+                viewModelScope.launch {
+                    loadData()
+                }
             } else {
                 return
             }
@@ -151,7 +157,7 @@ class EmployeeViewModel @Inject constructor(
 
                     val filterList = if (currentDept != null && currentDept != "Все") {
                         list.filter { it.department == currentDept }
-                    }else{
+                    } else {
                         list
                     }
 

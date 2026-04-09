@@ -4,18 +4,24 @@ import androidx.compose.runtime.Composable
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
 import com.example.employeedirectory.presentation.screens.auth.AuthScreen
 import com.example.employeedirectory.presentation.screens.employee.employeebyid.EmployeeProfileScreen
 import com.example.employeedirectory.presentation.screens.employee.employeelist.EmployeesScreen
+import com.google.firebase.auth.FirebaseAuth
 
 @Composable
 fun NavGraph(
-    navController: NavHostController
+    navController: NavHostController,
+    isAuthorized: Boolean
 ) {
-
     NavHost(
         navController = navController,
-        startDestination = Screens.AuthScreen.route
+        startDestination = if (!isAuthorized){
+            Screens.AuthScreen.route
+        } else {
+            Screens.EmployeeScreenList.route
+        }
     ) {
         composable(
             Screens.AuthScreen.route

@@ -6,7 +6,7 @@ import kotlinx.coroutines.flow.Flow
 interface EmployeeRepository {
     suspend fun refresh()
 
-    fun getAllEmployees(): Flow<List<Employee>>
+    suspend fun getAllEmployees(): Flow<List<Employee>>
 
     fun searchEmployees(query: String): Flow<List<Employee>>
 
